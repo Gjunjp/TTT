@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>N3 聴解練習</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 600px; margin: 20px auto; padding: 20px; background-color: #f9f9f9; color: #333; }
+        .quiz-container { background-color: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        /* 稍微調整了一下樣式，讓 iframe 播放器看起來更整齊 */
+        .audio-frame { margin-bottom: 20px; border-radius: 10px; border: 1px solid #ddd; width: 100%; height: 100px; overflow: hidden; }
+        .audio-frame iframe { border: none; width: 100%; height: 100%; }
+        
+        .question { font-size: 1.1em; font-weight: bold; margin-bottom: 15px; }
+        .options { margin-bottom: 20px; line-height: 1.8; }
+        button { background-color: #4CAF50; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-size: 1em; }
+        button:hover { background-color: #45a049; }
+        #result { margin-top: 15px; font-weight: bold; }
+        .correct { color: green; }
+        .incorrect { color: red; }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <h2>🎧 N3 聴解テスト</h2>
+    
+    <div class="audio-frame">
+        <iframe src="https://drive.google.com/file/d/17CUjGd5D0K1OEwfRQCcDGEpz_hIRK2xR/preview" allow="autoplay"></iframe>
+    </div>
+    <hr>
+
+    <div class="question">1. 男の人と女の人が話しています。男の人はこの後、まず何をしますか。</div>
+    <div class="options">
+        <input type="radio" id="optA" name="q1" value="A"> <label for="optA">A. 資料をコピーする</label><br>
+        <input type="radio" id="optB" name="q1" value="B"> <label for="optB">B. 会議室を予約する</label><br>
+        <input type="radio" id="optC" name="q1" value="C"> <label for="optC">C. メールに返信する</label><br>
+        <input type="radio" id="optD" name="q1" value="D"> <label for="optD">D. 昼ごはんを食べる</label><br>
+    </div>
+
+    <button onclick="checkAnswer()">提交答案</button>
+
+    <p id="result"></p>
+</div>
+
+<script>
+    function checkAnswer() {
+        // 設定正確答案為 A
+        const correctAnswer = "A"; 
+        
+        // 取得使用者選取的答案
+        const selected = document.querySelector('input[name="q1"]:checked');
+        const resultText = document.getElementById("result");
+
+        if (!selected) {
+            resultText.innerHTML = "⚠️ 請先選擇一個答案喔！";
+            resultText.className = "incorrect";
+            return;
+        }
+
+        if (selected.value === correctAnswer) {
+            resultText.innerHTML = "✅ 正解です！";
+            resultText.className = "correct";
+        } else {
+            resultText.innerHTML = "❌ 残念、もう一度聞いてみましょう。";
+            resultText.className = "incorrect";
+        }
+    }
+</script>
+
+</body>
+</html>
